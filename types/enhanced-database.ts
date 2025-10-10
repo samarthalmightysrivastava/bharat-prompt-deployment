@@ -1,4 +1,4 @@
-// Enhanced Database Types for Bharat Prompt
+// Enhanced Database Types for PROMPTLIFY
 // Corresponds to enhanced-database-schema.sql
 
 export type PlanName = 'free' | 'basic' | 'pro' | 'power'
@@ -27,6 +27,14 @@ export interface User {
   monthly_quota: number
   used_this_month: number
   quota_reset_date: string
+  
+  // New Normal/Epic quota system
+  normal_quota: number
+  epic_quota: number
+  normal_used: number
+  epic_used: number
+  conversion_ratio: number  // 3 for Basic, 2 for Pro/Power
+  mix_preference?: Record<string, any>  // Store user's preferred mix
   
   // Trial and bonuses
   trial_bonus_granted: boolean

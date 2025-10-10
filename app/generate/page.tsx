@@ -15,10 +15,13 @@ export default function GeneratePage() {
   const [language, setLanguage] = useState('Auto')
   const [selectedCategories, setSelectedCategories] = useState<string[]>([])
   const [userText, setUserText] = useState('')
+  const [promptMode, setPromptMode] = useState<'normal' | 'epic'>('normal')
   const [isLoading, setIsLoading] = useState(false)
   const [generatedPrompt, setGeneratedPrompt] = useState('')
   const [showPaywall, setShowPaywall] = useState(false)
   const [showLoginModal, setShowLoginModal] = useState(false)
+  const [showConvertDialog, setShowConvertDialog] = useState(false)
+  const [convertCost, setConvertCost] = useState(0)
   const { showToast, ToastContainer } = useToast()
   const { user, quotaInfo, refreshQuota } = useAuth()
 
@@ -26,7 +29,9 @@ export default function GeneratePage() {
     setLanguage('Auto')
     setSelectedCategories([])
     setUserText('')
+    setPromptMode('normal')
     setGeneratedPrompt('')
+    setShowConvertDialog(false)
   }
 
   const generatePrompt = async () => {
@@ -74,34 +79,46 @@ export default function GeneratePage() {
         body: JSON.stringify({
           language,
           categories: selectedCategories,
-          user_text: userText.trim()
+          user_text: userText.trim(),
+          mode: promptMode,
+          convert: false
         })
       })
 
       console.log('API Response status:', response.status);
       console.log('API Response headers:', response.headers);
 
-      if (!response.ok) {
-        let error;
-        try {
-          error = await response.json();
-        } catch (parseError) {
-          console.error('Failed to parse error response as JSON:', parseError);
-          throw new Error(`HTTP ${response.status}: ${response.statusText}`);
-        }
-        throw new Error(error.error || 'Failed to generate prompt')
-      }
-
       let data;
       try {
         data = await response.json();
       } catch (parseError) {
-        console.error('Failed to parse success response as JSON:', parseError);
+        console.error('Failed to parse response as JSON:', parseError);
         throw new Error('Invalid response from server');
       }
 
+      if (!response.ok) {
+        // Handle conversion dialog for Epic prompts
+        if (response.status === 409 && data.can_convert) {
+          setConvertCost(data.convert_cost)
+          setShowConvertDialog(true)
+          return
+        }
+        
+        // Handle other errors
+        if (response.status === 402) {
+          setShowPaywall(true)
+          return
+        }
+        
+        throw new Error(data.message || 'Failed to generate prompt')
+      }
+
       console.log('API Response data:', data);
-      setGeneratedPrompt(data.final_prompt)
+      if (data.success && data.final_prompt) {
+        setGeneratedPrompt(data.final_prompt)
+      } else {
+        throw new Error('Invalid response format')
+      }
       
       // Update quota for anonymous users
       if (!user) {
@@ -186,6 +203,21 @@ export default function GeneratePage() {
               />
             </div>
 
+            {/* Prompt Length Selector */}
+            <div className="mt-6 flex items-center gap-4">
+              <label className="text-sm font-medium text-foreground">
+                Prompt length:
+              </label>
+              <select
+                value={promptMode}
+                onChange={(e) => setPromptMode(e.target.value as 'normal' | 'epic')}
+                className="px-3 py-1 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-primary focus:border-transparent"
+              >
+                <option value="normal">Normal (≈1,600–1,700)</option>
+                <option value="epic">Epic (≈2,000)</option>
+              </select>
+            </div>
+
             {/* Action Buttons */}
             <div className="flex flex-col sm:flex-row gap-4 mt-8">
               <button
@@ -263,6 +295,55 @@ export default function GeneratePage() {
                   </Link>
                   <button 
                     onClick={() => setShowPaywall(false)}
+                    className="btn-ghost"
+                  >
+                    Cancel
+                  </button>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* Epic Conversion Modal */}
+          {showConvertDialog && (
+            <div className="fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50">
+              <div className="bg-white rounded-2xl p-6 max-w-md w-full">
+                <h3 className="font-serif font-semibold text-xl mb-4">
+                  Convert to Epic?
+                </h3>
+                <p className="text-muted-foreground mb-6">
+                  You're out of Epic prompts. Convert {convertCost} Normal prompts into 1 Epic for this run?
+                </p>
+                <div className="flex flex-col gap-3">
+                  <button 
+                    onClick={async () => {
+                      setShowConvertDialog(false)
+                      // Regenerate with convert flag
+                      const response = await fetch('/api/build-prompt', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                          language,
+                          categories: selectedCategories,
+                          user_text: userText.trim(),
+                          mode: promptMode,
+                          convert: true
+                        })
+                      })
+                      const data = await response.json()
+                      if (data.success) {
+                        setGeneratedPrompt(data.final_prompt)
+                        showToast('Epic prompt generated successfully!', 'success')
+                      } else {
+                        showToast(data.message || 'Failed to generate prompt', 'error')
+                      }
+                    }}
+                    className="btn-primary"
+                  >
+                    Convert & Generate
+                  </button>
+                  <button 
+                    onClick={() => setShowConvertDialog(false)}
                     className="btn-ghost"
                   >
                     Cancel

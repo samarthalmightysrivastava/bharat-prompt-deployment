@@ -23,7 +23,7 @@ export default function HomePage() {
               Bharat Prompt
             </h1>
             <p className="text-xl sm:text-2xl text-muted-foreground mb-8 slide-up" style={{ animationDelay: '0.1s' }}>
-              Premium Multilingual Prompt Generator
+              Premium multilingual prompt generator for India—paste into any LLM.
             </p>
             
             {/* Tagline */}
@@ -32,7 +32,7 @@ export default function HomePage() {
                 "Type your need. Tap your niche. Get a majestic prompt."
               </p>
               <p className="text-base text-muted-foreground">
-                Built for 12+ Indian languages. Use prompts anywhere: Gemini, Claude, Groq, image & video models.
+                Premium multilingual prompt generator for India—paste into any LLM. Optimized for Gemini, Claude, Groq, image/video models.
               </p>
             </div>
 
@@ -97,7 +97,7 @@ export default function HomePage() {
           <div className="max-w-6xl mx-auto">
             <div className="text-center mb-16">
               <h2 className="text-3xl sm:text-4xl font-serif font-bold text-foreground mb-4">
-                Why Choose Bharat Prompt?
+                Why Choose PROMPTLIFY?
               </h2>
               <p className="text-lg text-muted-foreground">
                 Professional-grade prompts tailored for Indian businesses and creators
@@ -178,7 +178,7 @@ export default function HomePage() {
                   </span>
                 </Link>
                 <p className="text-sm text-muted-foreground mb-4">
-                  Premium multilingual prompt generator for Indian businesses and creators. 
+                  Premium multilingual prompt generator for India—paste into any LLM. 
                   Generate professional prompts in 12+ Indian languages.
                 </p>
               </div>
@@ -202,7 +202,7 @@ export default function HomePage() {
             
             <div className="border-t border-border mt-8 pt-8 text-center">
               <p className="text-sm text-muted-foreground">
-                © 2024 Bharat Prompt. Made with ❤️ in India.
+                © 2024 PROMPTLIFY. Made with ❤️ in India.
               </p>
             </div>
           </div>

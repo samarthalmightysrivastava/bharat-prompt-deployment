@@ -1,4 +1,4 @@
-# 🚀 Bharat Prompt - Netlify Deployment
+# 🚀 PROMPTLIFY - Netlify Deployment
 
 ## ✨ Features
 - **Simplified Authentication**: Email-only magic link authentication

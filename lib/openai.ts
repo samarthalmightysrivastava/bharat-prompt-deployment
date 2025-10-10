@@ -1,5 +1,7 @@
 import { BuildPromptRequest } from '../types/database'
 
+export type PromptMode = 'normal' | 'epic'
+
 const SYSTEM_PROMPT = `ROLE: PROMPT-ARCHITECT (MULTILINGUAL, JOB-AWARE)
 Task: Convert a short user intent + selected categories into ONE comprehensive, majestic, professional prompt that any LLM can execute perfectly (Claude, Gemini, Groq, image/video models).
 
@@ -62,10 +64,15 @@ LENGTH TARGET: This complete prompt should be 1600-2200 tokens. Make it incredib
 
 CATEGORY INTEGRATION: Seamlessly blend these categories [categories] into expert-level guidance with industry-specific terminology, frameworks, and best practices.`
 
-export async function generatePrompt(request: BuildPromptRequest): Promise<string> {
+export async function generatePrompt(request: BuildPromptRequest & { mode?: PromptMode }): Promise<string> {
   const openaiApiKey = process.env.OPENAI_API_KEY
   const model = process.env.OPENAI_MODEL || 'gpt-4o-mini'
-  const maxTokens = Number(process.env.OPENAI_MAX_OUTPUT_TOKENS) || 2000
+  
+  // Determine token limit based on mode
+  const mode = request.mode || 'normal'
+  const maxTokens = mode === 'epic' 
+    ? Number(process.env.OPENAI_MAX_OUTPUT_TOKENS_EPIC) || 2000
+    : Number(process.env.OPENAI_MAX_OUTPUT_TOKENS_NORMAL) || 1700
 
   if (!openaiApiKey) {
     throw new Error('OpenAI API key not configured')

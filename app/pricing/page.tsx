@@ -7,14 +7,15 @@ export default function PricingPage() {
     {
       name: 'Basic',
       price: 49,
-      quota: 150,
+      normal: 50,
+      epic: 3,
       description: 'Perfect for individuals and small projects',
       features: [
-        '150 prompts per month',
-        '12+ Indian languages',
-        'All category templates',
-        'Copy & paste prompts',
-        'Email support'
+        'Includes 50 Normal + 3 Epic',
+        'Mix control: convert 3 Normal ↔ 1 Epic',
+        'History (last 30)',
+        '12 languages',
+        'Prompt Packs (static)'
       ],
       buttonText: 'Continue with UPI',
       buttonStyle: 'btn-ghost',
@@ -23,16 +24,15 @@ export default function PricingPage() {
     {
       name: 'Pro',
       price: 79,
-      quota: 400,
-      description: 'Most popular for teams and businesses',
+      normal: 85,
+      epic: 8,
+      description: 'Most used for teams and businesses',
       features: [
-        '400 prompts per month',
-        '12+ Indian languages',
-        'All category templates', 
-        'Prompt history & save',
-        'Export to PNG',
-        'Priority support',
-        'Advanced templates'
+        'Includes 85 Normal + 8 Epic',
+        'Mix control: convert 2 Normal ↔ 1 Epic',
+        'Favorites',
+        'PNG export',
+        'Advanced Packs (Sales / Research / Dev / Image / Video)'
       ],
       buttonText: 'Continue with UPI',
       buttonStyle: 'btn-primary',
@@ -41,18 +41,15 @@ export default function PricingPage() {
     {
       name: 'Power',
       price: 99,
-      quota: 1200,
-      description: 'For agencies and power users',
+      normal: 110,
+      epic: 12,
+      description: 'Best value for agencies and power users',
       features: [
-        '1200 prompts per month',
-        '12+ Indian languages',
-        'All category templates',
-        'Prompt history & save',
-        'Export to PNG',
-        'Priority support',
-        'Advanced templates',
-        'Bulk generation',
-        'Custom categories'
+        'Includes 110 Normal + 12 Epic',
+        'Mix control: convert 2 Normal ↔ 1 Epic',
+        'Priority queue',
+        'Bulk save',
+        'Share links (read-only)'
       ],
       buttonText: 'Continue with UPI',
       buttonStyle: 'btn-ghost',
@@ -139,7 +136,7 @@ export default function PricingPage() {
                   </div>
                   
                   <div className="text-sm text-muted-foreground">
-                    {plan.quota} prompts/month
+                    {plan.normal} Normal + {plan.epic} Epic/month
                   </div>
                 </div>
 
@@ -159,10 +156,17 @@ export default function PricingPage() {
             ))}
           </div>
 
+          {/* Pricing Footnote */}
+          <div className="text-center mb-16">
+            <p className="text-sm text-muted-foreground">
+              Normal ≈ 1,600–1,700 tokens • Epic ≈ 2,000 tokens. You can change your Normal/Epic mix each month.
+            </p>
+          </div>
+
           {/* Features Comparison */}
           <div className="card p-8 mb-16">
             <h2 className="font-serif font-semibold text-2xl text-foreground text-center mb-8">
-              Why Choose Bharat Prompt?
+              Why Choose PROMPTLIFY?
             </h2>
             
             <div className="grid md:grid-cols-3 gap-8">
@@ -225,7 +229,7 @@ export default function PricingPage() {
                 Ready to Create Amazing Prompts?
               </h2>
               <p className="text-muted-foreground mb-6">
-                Join thousands of creators, marketers, and businesses using Bharat Prompt
+                Join thousands of creators, marketers, and businesses using PROMPTLIFY
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <Link href="/generate" className="btn-primary">

@@ -429,13 +429,31 @@ export class AuthService {
     }
   }
 
-  // Update user quota
-  async updateUserQuota(email: string, tokens_used: number = 1): Promise<boolean> {
+  // Update user quota (legacy method - maintains backward compatibility)
+  async updateUserQuotaLegacy(email: string, tokens_used: number = 1): Promise<boolean> {
     try {
       const { data } = await this.supabase
         .rpc('update_user_quota', { 
           p_email: email,
           p_tokens_used: tokens_used
+        })
+
+      return data === true
+    } catch (error) {
+      console.error('Update user quota error:', error)
+      return false
+    }
+  }
+
+  // Update user quota for Normal/Epic system
+  async updateUserQuota(email: string, prompts_used: number = 1, mode: 'normal' | 'epic' = 'normal'): Promise<boolean> {
+    try {
+      // For now, use the existing quota system as fallback
+      // This would be replaced with new database schema and stored procedures
+      const { data } = await this.supabase
+        .rpc('update_user_quota', { 
+          p_email: email,
+          p_tokens_used: prompts_used
         })
 
       return data === true

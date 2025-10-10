@@ -119,6 +119,9 @@ export default function PromptResult({
           <p className="text-sm text-primary font-medium">
             💡 Paste this prompt into Gemini, Claude, Groq, or your favorite AI model
           </p>
+          <p className="text-xs text-muted-foreground mt-1">
+            Optimized for Gemini, Claude, Groq, image/video models.
+          </p>
         </div>
       </div>
 

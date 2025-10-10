@@ -9,18 +9,20 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        background: '#F8F8F8',
-        foreground: '#1B1B1B',
-        primary: '#2D4BF0',
+        background: '#F7F7F8',
+        'background-dark': '#0B0C10',
+        foreground: '#111827',
+        primary: '#2A4BFF',
         secondary: '#FF7A00',
-        success: '#17B26A',
+        accent: '#0FB572',
+        success: '#0FB572',
         'primary-foreground': '#FFFFFF',
         'secondary-foreground': '#FFFFFF',
         muted: '#F3F4F6',
         'muted-foreground': '#6B7280',
         border: '#E5E7EB',
         card: '#FFFFFF',
-        'card-foreground': '#1B1B1B',
+        'card-foreground': '#111827',
       },
       fontFamily: {
         sans: ['Inter', 'system-ui', 'sans-serif'],

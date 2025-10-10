@@ -34,8 +34,8 @@ export default function Header() {
       <header className="sticky top-0 z-40 w-full bg-white/80 backdrop-blur border-b border-gray-100">
         <div className="mx-auto flex max-w-6xl items-center justify-between p-4">
           <a href="/" className="text-lg font-bold">
-            <span className="text-[#2D4BF0]">Bharat</span>{" "}
-            <span className="text-[#FF7A00]">Prompt</span>
+            <span className="text-[#2D4BF0]">PROMPT</span>
+            <span className="text-[#FF7A00]">LIFY</span>
           </a>
 
           <nav className="flex items-center gap-4">

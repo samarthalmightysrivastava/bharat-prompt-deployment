@@ -1,5 +1,5 @@
 {
-  "name": "bharat-prompt",
+  "name": "promptlify",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -10,7 +10,7 @@
     "export": "next build && next export",
     "netlify:build": "npm run build",
     "netlify:deploy": "netlify deploy --prod --build",
-    "deploy:cloudflare": "npm run build && wrangler pages deploy .next/static --project-name bharat-prompt",
+    "deploy:cloudflare": "npm run build && wrangler pages deploy .next/static --project-name promptlify",
     "db:migrate": "npx supabase db reset --linked"
   },
   "dependencies": {

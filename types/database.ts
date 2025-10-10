@@ -39,12 +39,20 @@ export interface BuildPromptRequest {
   language: string
   categories: string[]
   user_text: string
+  mode?: 'normal' | 'epic'
+  convert?: boolean
 }
 
 export interface BuildPromptResponse {
-  final_prompt: string
-  quota_left: number
+  success: boolean
+  final_prompt?: string
   plan: PlanName
+  normal_remaining?: number
+  epic_remaining?: number
+  can_convert?: boolean
+  convert_cost?: number
+  upgrade_url?: string
+  message?: string
 }
 
 export const CATEGORIES = [

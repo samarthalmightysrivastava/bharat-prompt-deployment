@@ -1,5 +1,5 @@
 /**
- * Email Service for Bharat Prompt Authentication
+ * Email Service for PROMPTLIFY Authentication
  * Supports multiple email providers and fallback to console logging
  */
 
@@ -40,28 +40,28 @@ class EmailService {
     const magicLink = `${this.baseUrl}/api/auth/magic-link?token=${token}`;
     
     return {
-      subject: '🔐 Your Bharat Prompt Login Link',
+      subject: '🔐 Your PROMPTLIFY Login Link',
       html: `
         <!DOCTYPE html>
         <html>
         <head>
           <meta charset="utf-8">
           <meta name="viewport" content="width=device-width, initial-scale=1.0">
-          <title>Bharat Prompt Login</title>
+          <title>PROMPTLIFY Login</title>
         </head>
         <body style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; line-height: 1.6; color: #333; max-width: 600px; margin: 0 auto; padding: 20px;">
           <div style="text-align: center; margin-bottom: 30px;">
-            <h1 style="color: #2D4BF0; margin: 0;">Bharat <span style="color: #FF7A00;">Prompt</span></h1>
+            <h1 style="color: #2D4BF0; margin: 0;">PROMPT<span style="color: #FF7A00;">LIFY</span></h1>
             <p style="color: #666; margin: 5px 0;">Premium Multilingual Prompt Generator</p>
           </div>
           
           <div style="background: #f9f9f9; padding: 30px; border-radius: 8px; margin: 20px 0;">
             <h2 style="margin-top: 0; color: #333;">🔐 Your Login Link is Ready!</h2>
-            <p>Hello! Click the button below to securely log into your Bharat Prompt account:</p>
+            <p>Hello! Click the button below to securely log into your PROMPTLIFY account:</p>
             
             <div style="text-align: center; margin: 30px 0;">
               <a href="${magicLink}" style="background: #2D4BF0; color: white; padding: 12px 30px; text-decoration: none; border-radius: 5px; display: inline-block; font-weight: bold;">
-                🚀 Login to Bharat Prompt
+                🚀 Login to PROMPTLIFY
               </a>
             </div>
             
@@ -80,16 +80,16 @@ class EmailService {
               This email was sent to ${email}. If you didn't request this login link, you can safely ignore this email.
             </p>
             <p style="font-size: 12px; color: #999;">
-              © 2024 Bharat Prompt. Made with ❤️ in India.
+              © 2024 PROMPTLIFY. Made with ❤️ in India.
             </p>
           </div>
         </body>
         </html>
       `,
       text: `
-🔐 Bharat Prompt Login Link
+🔐 PROMPTLIFY Login Link
 
-Hello! Here's your secure login link for Bharat Prompt:
+Hello! Here's your secure login link for PROMPTLIFY:
 
 ${magicLink}
 
@@ -98,7 +98,7 @@ This link will expire in 15 minutes for your security.
 If you didn't request this login link, you can safely ignore this email.
 
 ---
-Bharat Prompt - Premium Multilingual Prompt Generator
+PROMPTLIFY - Premium Multilingual Prompt Generator
 © 2024 Made with ❤️ in India
       `
     };
@@ -107,18 +107,18 @@ Bharat Prompt - Premium Multilingual Prompt Generator
   // Generate OTP email template
   generateOTPEmail(email: string, otpCode: string): EmailTemplate {
     return {
-      subject: '🔢 Your Bharat Prompt Verification Code',
+      subject: '🔢 Your PROMPTLIFY Verification Code',
       html: `
         <!DOCTYPE html>
         <html>
         <head>
           <meta charset="utf-8">
           <meta name="viewport" content="width=device-width, initial-scale=1.0">
-          <title>Bharat Prompt OTP</title>
+          <title>PROMPTLIFY OTP</title>
         </head>
         <body style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; line-height: 1.6; color: #333; max-width: 600px; margin: 0 auto; padding: 20px;">
           <div style="text-align: center; margin-bottom: 30px;">
-            <h1 style="color: #2D4BF0; margin: 0;">Bharat <span style="color: #FF7A00;">Prompt</span></h1>
+            <h1 style="color: #2D4BF0; margin: 0;">PROMPT<span style="color: #FF7A00;">LIFY</span></h1>
             <p style="color: #666; margin: 5px 0;">Premium Multilingual Prompt Generator</p>
           </div>
           
@@ -146,7 +146,7 @@ Bharat Prompt - Premium Multilingual Prompt Generator
         </html>
       `,
       text: `
-🔢 Bharat Prompt Verification Code
+🔢 PROMPTLIFY Verification Code
 
 Your verification code is: ${otpCode}
 
@@ -155,7 +155,7 @@ Enter this code to complete your login. This code will expire in 10 minutes.
 If you didn't request this code, you can safely ignore this email.
 
 ---
-Bharat Prompt - Premium Multilingual Prompt Generator
+PROMPTLIFY - Premium Multilingual Prompt Generator
       `
     };
   }
@@ -193,7 +193,7 @@ Bharat Prompt - Premium Multilingual Prompt Generator
           'Content-Type': 'application/json',
         },
         body: JSON.stringify({
-          from: process.env.FROM_EMAIL || 'Bharat Prompt <noreply@bharatprompt.com>',
+          from: process.env.FROM_EMAIL || 'PROMPTLIFY <noreply@promptlify.com>',
           to: [options.to],
           subject: options.subject,
           html: options.html,
