@@ -7,7 +7,7 @@ import { SimplifiedAuthModal } from "./auth/SimplifiedAuthModal";
 function Avatar({ email }: { email: string }) {
   const letter = email?.[0]?.toUpperCase() || "U";
   return (
-    <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[#2D4BF0] text-white">
+    <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[#2A4BFF] text-white">
       {letter}
     </div>
   );
@@ -34,8 +34,8 @@ export default function Header() {
       <header className="sticky top-0 z-40 w-full bg-white/80 backdrop-blur border-b border-gray-100">
         <div className="mx-auto flex max-w-6xl items-center justify-between p-4">
           <a href="/" className="text-lg font-bold">
-            <span className="text-[#2D4BF0]">PROMPT</span>
-            <span className="text-[#FF7A00]">LIFY</span>
+            <span className="text-[#2A4BFF]">PROMPT</span>
+            <span className="text-[#0FB572]">LIFY</span>
           </a>
 
           <nav className="flex items-center gap-4">
@@ -55,7 +55,7 @@ export default function Header() {
             {!loading && !user && (
               <button
                 onClick={() => setOpen(true)}
-                className="rounded-xl bg-[#2D4BF0] px-4 py-2 text-sm text-white hover:opacity-90"
+                className="rounded-xl bg-[#2A4BFF] px-4 py-2 text-sm text-white hover:opacity-90"
               >
                 Login / Sign up
               </button>
@@ -72,7 +72,7 @@ export default function Header() {
                       {user.email}
                     </div>
                     <div className="text-[11px] text-gray-500">
-                      Plan: <span className="rounded bg-orange-100 px-1 text-[#FF7A00]">{quota?.plan || 'free'}</span>
+                      Plan: <span className="rounded bg-green-100 px-1 text-[#0FB572]">{quota?.plan || 'free'}</span>
                     </div>
                   </div>
                 </button>

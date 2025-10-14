@@ -23,7 +23,7 @@ export default function PricingPage() {
     },
     {
       name: 'Pro',
-      price: 79,
+      price: 99,
       normal: 85,
       epic: 8,
       description: 'Most used for teams and businesses',
@@ -40,7 +40,7 @@ export default function PricingPage() {
     },
     {
       name: 'Power',
-      price: 99,
+      price: 149,
       normal: 110,
       epic: 12,
       description: 'Best value for agencies and power users',

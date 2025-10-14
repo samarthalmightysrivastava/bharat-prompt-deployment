@@ -20,7 +20,7 @@ export default function HomePage() {
           <div className="max-w-4xl mx-auto text-center">
             {/* Hero Headlines */}
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-serif font-bold text-foreground mb-6 slide-up">
-              Bharat Prompt
+              <span className="text-[#2A4BFF]">PROMPT</span><span className="text-[#0FB572]">LIFY</span>
             </h1>
             <p className="text-xl sm:text-2xl text-muted-foreground mb-8 slide-up" style={{ animationDelay: '0.1s' }}>
               Premium multilingual prompt generator for India—paste into any LLM.
@@ -171,10 +171,10 @@ export default function HomePage() {
               <div className="md:col-span-2">
                 <Link href="/" className="flex items-center space-x-2 mb-4">
                   <div className="h-8 w-8 rounded-lg bg-primary flex items-center justify-center">
-                    <span className="text-primary-foreground font-bold text-sm">भ</span>
+                    <span className="text-primary-foreground font-bold text-sm">P</span>
                   </div>
                   <span className="font-serif font-bold text-xl text-foreground">
-                    Bharat Prompt
+                    <span className="text-[#2A4BFF]">PROMPT</span><span className="text-[#0FB572]">LIFY</span>
                   </span>
                 </Link>
                 <p className="text-sm text-muted-foreground mb-4">

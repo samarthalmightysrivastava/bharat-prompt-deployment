@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     description: 'Premium multilingual prompt generator for India—paste into any LLM. Use prompts anywhere: Gemini, Claude, Groq, image & video models.',
   },
   viewport: 'width=device-width, initial-scale=1',
-  themeColor: '#2D4BF0',
+  themeColor: '#2A4BFF',
 }
 
 import { EnhancedAuthProvider } from "@/components/auth/EnhancedAuthProvider";
@@ -36,9 +36,9 @@ export default function RootLayout({
     <html lang="en">
       <head>
         <link rel="icon" href="/favicon.ico" />
-        <meta name="theme-color" content="#2D4BF0" />
+        <meta name="theme-color" content="#2A4BFF" />
       </head>
-      <body className="min-h-screen bg-white text-gray-900">
+      <body className="min-h-screen bg-[#F7F7F8] text-gray-900">
         <EnhancedAuthProvider>
           <Header />
           <main className="mx-auto max-w-6xl p-4">{children}</main>
