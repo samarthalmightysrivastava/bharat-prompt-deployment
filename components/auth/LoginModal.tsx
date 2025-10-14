@@ -28,7 +28,7 @@ export default function LoginModal({ isOpen, onClose }: LoginModalProps) {
     setLoading(true)
     try {
       const result = await sendMagicLink(email)
-      if (result.ok) {
+      if (result.success) {
         setEmailSent(true)
         showToast('Magic link sent! Check your email.', 'success')
       } else {
