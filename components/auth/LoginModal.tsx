@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import { X, Mail, Loader2, CheckCircle } from 'lucide-react'
-import { useAuth } from '../../hooks/useAuth'
+import { useEnhancedAuth } from './EnhancedAuthProvider'
 import { useToast } from '../ui/Toast'
 
 interface LoginModalProps {
@@ -14,7 +14,7 @@ export default function LoginModal({ isOpen, onClose }: LoginModalProps) {
   const [email, setEmail] = useState('')
   const [loading, setLoading] = useState(false)
   const [emailSent, setEmailSent] = useState(false)
-  const { sendMagicLink } = useAuth()
+  const { sendMagicLink } = useEnhancedAuth()
   const { showToast } = useToast()
 
   const handleSubmit = async (e: React.FormEvent) => {

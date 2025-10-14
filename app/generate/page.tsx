@@ -3,7 +3,7 @@
 import { useState, useEffect } from 'react'
 // Removed duplicate header import - using the one from layout
 import { useToast } from '../../components/ui/Toast'
-import { useAuth } from '@/hooks/useAuth'
+import { useEnhancedAuth } from '@/components/auth/EnhancedAuthProvider'
 import LanguageSelect from '../../components/generate/LanguageSelect'
 import CategoryGrid from '../../components/generate/CategoryGrid'
 import PromptResult from '../../components/generate/PromptResult'
@@ -23,7 +23,7 @@ export default function GeneratePage() {
   const [showConvertDialog, setShowConvertDialog] = useState(false)
   const [convertCost, setConvertCost] = useState(0)
   const { showToast, ToastContainer } = useToast()
-  const { user, quotaInfo, refreshQuota } = useAuth()
+  const { user, quota, loading, refreshUser } = useEnhancedAuth()
 
   const clearForm = () => {
     setLanguage('Auto')
@@ -55,7 +55,7 @@ export default function GeneratePage() {
       }
     } else {
       // Check quota for logged-in users
-      if (quotaInfo.used >= quotaInfo.total) {
+      if (quota && quota.used_this_month >= quota.monthly_quota) {
         setShowPaywall(true)
         return
       }
@@ -129,7 +129,7 @@ export default function GeneratePage() {
         }
       } else {
         // Refresh quota for logged-in users
-        await refreshQuota()
+        await refreshUser()
       }
 
       showToast('Prompt generated successfully!', 'success')
@@ -144,8 +144,8 @@ export default function GeneratePage() {
   }
 
   // Get current quota information
-  const currentUsed = user ? quotaInfo.used : (typeof window !== 'undefined' ? parseInt(localStorage.getItem('free_used') || '0') : 0)
-  const currentTotal = user ? quotaInfo.total : 15
+  const currentUsed = user && quota ? quota.used_this_month : (typeof window !== 'undefined' ? parseInt(localStorage.getItem('free_used') || '0') : 0)
+  const currentTotal = user && quota ? quota.monthly_quota : 15
   const remainingQuota = currentTotal - currentUsed
 
   return (
@@ -269,7 +269,7 @@ export default function GeneratePage() {
           {generatedPrompt && (
             <PromptResult
               prompt={generatedPrompt}
-              isProUser={Boolean(user && (quotaInfo.plan === 'pro' || quotaInfo.plan === 'power'))}
+              isProUser={Boolean(user && quota && (quota.plan === 'pro' || quota.plan === 'power'))}
             />
           )}
 

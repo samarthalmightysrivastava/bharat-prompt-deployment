@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import Link from 'next/link'
 import { User, LogIn, LogOut, Menu, X } from 'lucide-react'
-import { useAuth } from '../../hooks/useAuth'
+import { useEnhancedAuth } from '../auth/EnhancedAuthProvider'
 import LoginModal from '../auth/LoginModal'
 
 interface HeaderProps {
@@ -13,18 +13,18 @@ interface HeaderProps {
 export default function Header({ showQuotaMeter = false }: HeaderProps) {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [showLoginModal, setShowLoginModal] = useState(false)
-  const { user, quotaInfo, signOut, loading } = useAuth()
+  const { user, quota, logout, loading } = useEnhancedAuth()
 
   const handleSignOut = async () => {
     try {
-      await signOut()
+      await logout()
     } catch (error) {
       console.error('Sign out error:', error)
     }
   }
 
-  const quotaPercentage = quotaInfo.total > 0 ? (quotaInfo.used / quotaInfo.total) * 100 : 0
-  const quotaLeft = quotaInfo.total - quotaInfo.used
+  const quotaPercentage = quota && quota.monthly_quota > 0 ? (quota.used_this_month / quota.monthly_quota) * 100 : 0
+  const quotaLeft = quota ? quota.monthly_quota - quota.used_this_month : 0
 
   return (
     <>
@@ -64,7 +64,7 @@ export default function Header({ showQuotaMeter = false }: HeaderProps) {
                 <div className="hidden sm:flex items-center space-x-2">
                   <div className="flex flex-col items-end text-xs">
                     <span className="text-gray-500">
-                      {user ? `${quotaInfo.plan}: ${quotaLeft}/${quotaInfo.total} left` : `Free: ${quotaLeft}/15 left`}
+                      {user && quota ? `${quota.plan}: ${quotaLeft}/${quota.monthly_quota} left` : `Free: ${quotaLeft}/15 left`}
                     </span>
                     <div className="w-16 h-1 bg-gray-200 rounded-full overflow-hidden">
                       <div 
@@ -134,7 +134,7 @@ export default function Header({ showQuotaMeter = false }: HeaderProps) {
                 {showQuotaMeter && (
                   <div className="flex items-center justify-between py-2">
                     <span className="text-sm text-gray-500">
-                      {user ? `${quotaInfo.plan}: ${quotaLeft}/${quotaInfo.total}` : `Free: ${quotaLeft}/15`}
+                      {user && quota ? `${quota.plan}: ${quotaLeft}/${quota.monthly_quota}` : `Free: ${quotaLeft}/15`}
                     </span>
                     <div className="w-20 h-2 bg-gray-200 rounded-full overflow-hidden">
                       <div 

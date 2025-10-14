@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { useAuth } from "@/hooks/useAuth";
+import { useEnhancedAuth } from "@/components/auth/EnhancedAuthProvider";
 
 export default function LoginModal({
   open,
@@ -10,7 +10,7 @@ export default function LoginModal({
   open: boolean;
   onClose: () => void;
 }) {
-  const { sendMagicLink, signInWithOtp } = useAuth();
+  const { sendMagicLink, login } = useEnhancedAuth();
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -30,7 +30,7 @@ export default function LoginModal({
   const handleOtp = async () => {
     if (!emailValid) return setMessage("Please enter a valid email.");
     setBusy(true);
-    const res = await signInWithOtp(email);
+    const res = await login(email, undefined, true);
     setBusy(false);
     setMessage(res.message);
   };
