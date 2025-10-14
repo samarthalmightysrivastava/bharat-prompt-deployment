@@ -1,4 +1,4 @@
-import { BuildPromptRequest } from '../types/database'
+import { BuildPromptRequest, InternalPromptRequest } from '../types/database'
 
 export type PromptMode = 'normal' | 'epic'
 
@@ -64,7 +64,7 @@ LENGTH TARGET: This complete prompt should be 1600-2200 tokens. Make it incredib
 
 CATEGORY INTEGRATION: Seamlessly blend these categories [categories] into expert-level guidance with industry-specific terminology, frameworks, and best practices.`
 
-export async function generatePrompt(request: BuildPromptRequest & { mode?: PromptMode }): Promise<string> {
+export async function generatePrompt(request: InternalPromptRequest): Promise<string> {
   const openaiApiKey = process.env.OPENAI_API_KEY
   const model = process.env.OPENAI_MODEL || 'gpt-4o-mini'
   

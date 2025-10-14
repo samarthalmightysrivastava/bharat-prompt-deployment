@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { authService } from '../../../lib/auth-service'
 import { generatePrompt } from '../../../lib/openai'
-import { BuildPromptRequest, BuildPromptResponse } from '../../../types/database'
+import { BuildPromptRequest, BuildPromptResponse, InternalPromptRequest } from '../../../types/database'
 
 export async function POST(request: NextRequest) {
   try {
@@ -104,7 +104,7 @@ export async function POST(request: NextRequest) {
     }
     
     // Build prompt request for OpenAI
-    const promptRequest: BuildPromptRequest & { mode: 'normal' | 'epic' } = {
+    const promptRequest: InternalPromptRequest = {
       user_email: userEmail,
       language: body.language,
       categories: body.categories,

@@ -43,6 +43,11 @@ export interface BuildPromptRequest {
   convert?: boolean
 }
 
+export interface InternalPromptRequest extends BuildPromptRequest {
+  user_email: string
+  mode: 'normal' | 'epic'
+}
+
 export interface BuildPromptResponse {
   success: boolean
   final_prompt?: string
